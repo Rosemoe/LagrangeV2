@@ -52,9 +52,9 @@ internal class FetchGroupMembersService : OidbService<FetchGroupMembersEventReq,
                 (int)(raw.Level?.Level ?? 0),
                 raw.MemberCard.MemberCard,
                 raw.SpecialTitle,
-                DateTimeOffset.FromUnixTimeSeconds(raw.JoinTimestamp).DateTime,
-                DateTimeOffset.FromUnixTimeSeconds(raw.LastMsgTimestamp).DateTime,
-                DateTimeOffset.FromUnixTimeSeconds(raw.ShutUpTimestamp).DateTime
+                DateTimeOffset.FromUnixTimeSeconds(raw.JoinTimestamp).UtcDateTime,
+                DateTimeOffset.FromUnixTimeSeconds(raw.LastMsgTimestamp).UtcDateTime,
+                DateTimeOffset.FromUnixTimeSeconds(raw.ShutUpTimestamp).UtcDateTime
             ))],
             response.Cookie
         );

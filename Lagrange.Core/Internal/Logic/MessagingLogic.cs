@@ -51,7 +51,7 @@ internal class MessagingLogic(BotContext context) : ILogic
         if (result.Result != 0) throw new OperationException(result.Result);
 
         message.Sequence = result.Sequence;
-        message.Time = DateTimeOffset.FromUnixTimeSeconds(result.SendTime).DateTime;
+        message.Time = DateTimeOffset.FromUnixTimeSeconds(result.SendTime).UtcDateTime;
 
         return message;
     }
@@ -66,7 +66,7 @@ internal class MessagingLogic(BotContext context) : ILogic
         if (result.Result != 0) throw new OperationException(result.Result);
 
         message.Sequence = result.Sequence;
-        message.Time = DateTimeOffset.FromUnixTimeSeconds(result.SendTime).DateTime;
+        message.Time = DateTimeOffset.FromUnixTimeSeconds(result.SendTime).UtcDateTime;
 
         return message;
     }

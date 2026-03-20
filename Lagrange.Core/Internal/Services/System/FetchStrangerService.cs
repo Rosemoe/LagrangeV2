@@ -111,7 +111,7 @@ internal class FetchStrangerService : BaseService<FetchStrangerEventReqBase, Fet
             Encoding.UTF8.GetString(bytes[103]),
             numbers[105],
             (BotGender)numbers[20009],
-            DateTimeOffset.FromUnixTimeSeconds((long)numbers[20026]).DateTime,
+            DateTimeOffset.FromUnixTimeSeconds((long)numbers[20026]).UtcDateTime,
             month != 0 && day != 0 ? new DateTime(year != 0 ? year : 1, month, day) : null,
             numbers[20037],
             Encoding.UTF8.GetString(bytes[27394]),

@@ -44,7 +44,7 @@ internal class MessagePacker
         var message = new BotMessage(contact, receiver, DateTime.Now)
         {
             MessageId = contentHead.MsgUid, // MsgUid & 0xFFFFFFFF are the same to random
-            Time = DateTimeOffset.FromUnixTimeSeconds(contentHead.Time).DateTime,
+            Time = DateTimeOffset.FromUnixTimeSeconds(contentHead.Time).UtcDateTime,
             Sequence = contentHead.Sequence,
             ClientSequence = contentHead.ClientSequence,
             Random = contentHead.Random
